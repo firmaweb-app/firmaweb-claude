@@ -43,13 +43,12 @@ un archivo que solo tu usuario puede leer.
 Dentro de Claude Code, escribe:
 
 ```
-/plugin marketplace add OWNER/REPO
+/plugin marketplace add firmaweb-app/firmaweb-claude
 /plugin install firmaweb@firmaweb
 ```
 
 Luego reinicia Claude Code (o escribe `/reload-plugins`) para que tome el plugin.
 
-<!-- PENDIENTE: reemplazar OWNER/REPO por el repositorio público definitivo en GitHub. -->
 
 ## Generar tu clave de API
 
