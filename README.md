@@ -104,3 +104,8 @@ Documentación de la API de FirmaWeb: <https://escritorio.firmaweb.app/ayuda/api
 ---
 
 Certifika SpA · FirmaWeb · <https://www.firmaweb.app>
+
+## Licencia
+
+El código de este plugin es MIT (ver `LICENSE`), © 2026 Certifika SpA. La licencia no incluye la marca
+FirmaWeb ni el servicio: para usarlo necesitas una cuenta FirmaWeb con firmas disponibles.
