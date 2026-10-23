@@ -1,0 +1,14 @@
+{
+  "name": "firmaweb",
+  "displayName": "FirmaWeb",
+  "version": "1.0.0",
+  "description": "Firma electrónica simple en Chile con FirmaWeb: envía PDF a firmar, consulta si ya firmaron, descarga los firmados, firma masiva y firma desatendida, siempre con revisión antes de actuar.",
+  "author": {
+    "name": "Certifika SpA",
+    "email": "ayuda@mail.firmaweb.app",
+    "url": "https://www.firmaweb.app"
+  },
+  "homepage": "https://www.firmaweb.app",
+  "documentationUrl": "https://escritorio.firmaweb.app/ayuda/api",
+  "keywords": ["firma electrónica", "firma electrónica simple", "FirmaWeb", "Chile", "Ley 19.799", "PDF", "firma masiva"]
+}

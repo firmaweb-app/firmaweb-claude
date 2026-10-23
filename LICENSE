@@ -1,0 +1,12 @@
+PENDIENTE: LICENCIA POR ELEGIR (Felipe Hernáez, Certifika SpA)
+
+Este archivo se reemplaza por el texto completo de la licencia elegida antes de publicar el
+repositorio. Mientras diga PENDIENTE, no hay licencia otorgada: todos los derechos reservados,
+Copyright (c) 2026 Certifika SpA.
+
+Opciones habituales:
+- MIT: cualquiera puede usar, copiar y modificar el código, incluso en productos propios, con el
+  aviso de copyright. Es la más común en plugins de Claude Code.
+- Apache-2.0: como MIT, más una licencia explícita de patentes y aviso de cambios.
+- Propietaria (todos los derechos reservados): se puede instalar y usar, pero no copiar ni
+  redistribuir modificado. El código igual queda visible en el repositorio público.

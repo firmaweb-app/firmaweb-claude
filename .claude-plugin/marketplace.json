@@ -1,0 +1,17 @@
+{
+  "name": "firmaweb",
+  "description": "Plugins de FirmaWeb (Certifika SpA) para Claude Code.",
+  "owner": {
+    "name": "Certifika SpA",
+    "email": "ayuda@mail.firmaweb.app",
+    "url": "https://www.firmaweb.app"
+  },
+  "plugins": [
+    {
+      "name": "firmaweb",
+      "source": ".",
+      "description": "Firma electrónica simple en Chile con FirmaWeb: envía PDF a firmar, consulta si ya firmaron, descarga los firmados, firma masiva y firma desatendida.",
+      "category": "productivity"
+    }
+  ]
+}
