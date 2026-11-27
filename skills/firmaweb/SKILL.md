@@ -130,7 +130,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/firmaweb.mjs" lote-ver --lote 1000012
 - Costo: documentos × (1 + firmantes comunes). 200 liquidaciones con un firmante común = 400 firmas.
 - Todo o nada: si una fila tiene un error, no se crea ni se cobra nada; el script dice qué fila
   corregir. Con la misma `referencia`, repetirlo nunca crea ni cobra un segundo lote.
-- Topes: 200 personas por lote, 10 documentos por persona, 10 MB por PDF. Los lotes grandes se suben por tandas solos.
+- Topes: 1.000 personas por lote, 30 documentos por persona, 10 MB por PDF (unos 19 MB por persona en total). Los lotes de más de 200 personas o muy pesados se suben por tandas solos.
 
 ### Firma desatendida: "firma todo lo que tengo pendiente"
 

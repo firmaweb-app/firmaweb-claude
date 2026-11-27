@@ -33,7 +33,7 @@ const URL_POR_DEFECTO = 'https://escritorio.firmaweb.app';
 const PROHIBIDOS = ['sistema.firmaweb.app', 'testing.firmaweb.app'];
 const MAX_PDF = 10 * 1024 * 1024;
 /** Topes de FirmaWeb para un lote. */
-const MAX_PERSONAS = 200, MAX_DOCS_PERSONA = 10;
+const MAX_PERSONAS = 1000, MAX_POR_SOLICITUD = 200, MAX_DOCS_PERSONA = 30;
 /** Tope de una solicitud a /lotes, con margen bajo los 30 MB que acepta FirmaWeb (el Base64 ocupa un tercio más). */
 const MAX_SOLICITUD = 26 * 1024 * 1024;
 
@@ -334,6 +334,9 @@ async function lote(api, a) {
   }
   if (errores.length) salir(`No se envió nada: hay ${errores.length} error(es) por corregir.\n  ${errores.join('\n  ')}`);
 
+  // Los documentos de una persona viajan juntos: si no caben en una solicitud, no hay cómo subirla.
+  const pesada = personas.find((p) => Buffer.byteLength(JSON.stringify({ personas: [p] })) > MAX_SOLICITUD);
+  if (pesada) salir(`No se envió nada: los documentos de ${nombreCompleto(pesada)} pesan demasiado juntos (máximo ~19 MB por persona). Divídelos en dos lotes.`);
   const documentos = personas.reduce((t, p) => t + p.documentos.length, 0);
   const costo = documentos * (1 + comunes.length);
   // Sin referencia, una derivada del contenido: repetir el mismo lote nunca lo crea ni lo cobra dos veces.
@@ -350,17 +353,17 @@ async function lote(api, a) {
   const cabecera = { nombre: l.nombre, referencia, ...(comunes.length ? { firmantesComunes: comunes } : {}) };
   const tamano = (x) => Buffer.byteLength(JSON.stringify(x));
   let r;
-  if (tamano({ ...cabecera, personas }) <= MAX_SOLICITUD) {
+  if (personas.length <= MAX_POR_SOLICITUD && tamano({ ...cabecera, personas }) <= MAX_SOLICITUD) {
     r = (await api.v2('POST', '/lotes', { ...cabecera, enviar: true, personas })).j;
   } else {
-    // Muy grande para una solicitud: borrador, personas por tandas y luego enviar.
+    // Muy grande para una solicitud: borrador, personas por tandas (hasta 200 y 26 MB cada una) y luego enviar.
     r = (await api.v2('POST', '/lotes', cabecera)).j;
     if (r.estado === 'borrador') {
       const ya = new Set((r.personas ?? []).map((p) => normalizarRut(p.rut)));
       let tanda = [];
       const subir = async () => { if (tanda.length) await api.v2('POST', `/lotes/${r.idLote}/personas`, { personas: tanda }); tanda = []; };
       for (const p of personas.filter((x) => !ya.has(x.rut))) {
-        if (tanda.length && tamano({ personas: [...tanda, p] }) > MAX_SOLICITUD) await subir();
+        if (tanda.length && (tanda.length >= MAX_POR_SOLICITUD || tamano({ personas: [...tanda, p] }) > MAX_SOLICITUD)) await subir();
         tanda.push(p);
       }
       await subir();
